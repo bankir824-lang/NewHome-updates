@@ -1,0 +1,45 @@
+name: Публикация APK Nova
+
+on:
+  push:
+    branches: [main]
+    paths: ['release-package/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка файлов обновления
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          tag=$(jq -r '.releases[0].tag_name' update.json)
+          apk=$(jq -r '.releases[0].assets[0].name' update.json)
+          expected_url="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$apk"
+          test "$(jq -r '.releases[0].assets[0].browser_download_url' update.json)" = "$expected_url"
+          test "$apk" = "Nova-home-debug-${tag#v}.apk"
+          test "$(stat -c %s "release-package/$apk")" = "$(jq -r '.releases[0].assets[0].size' update.json)"
+          expected_sha=$(jq -r '.releases[0].assets[0].digest' update.json)
+          test "sha256:$(sha256sum "release-package/$apk" | cut -d ' ' -f 1)" = "$expected_sha"
+          cd release-package
+          sha256sum -c "$apk.sha256"
+      - name: Публикация Release и APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          tag=$(jq -r '.releases[0].tag_name' update.json)
+          apk=$(jq -r '.releases[0].assets[0].name' update.json)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "release-package/$apk" "release-package/$apk.sha256" --clobber
+            gh release edit "$tag" --draft=false --prerelease --title "Nova home Launcher ${tag#v}" --notes-file release-package/release-notes.txt
+          else
+            gh release create "$tag" "release-package/$apk" "release-package/$apk.sha256" --target "$GITHUB_SHA" --prerelease --title "Nova home Launcher ${tag#v}" --notes-file release-package/release-notes.txt
+          fi

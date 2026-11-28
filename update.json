@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "tag_name": "v0.21.8-beta",
+      "draft": false,
+      "assets": [
+        {
+          "size": 4703684,
+          "digest": "sha256:28afeb189c24abd3e23716a0ed5c0504d2f358efacb2ccedc92427672cf50706",
+          "browser_download_url": "https://github.com/bankir824-lang/Nova-home-Launcher-updates/releases/download/v0.21.8-beta/Nova-home-debug-0.21.8-beta.apk",
+          "name": "Nova-home-debug-0.21.8-beta.apk"
+        },
+        {
+          "browser_download_url": "https://github.com/bankir824-lang/Nova-home-Launcher-updates/releases/download/v0.21.8-beta/Nova-home-debug-0.21.8-beta.apk.sha256",
+          "name": "Nova-home-debug-0.21.8-beta.apk.sha256"
+        }
+      ],
+      "prerelease": true
+    }
+  ]
+}
