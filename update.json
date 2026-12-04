@@ -2,6 +2,25 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "v0.28.2-beta",
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "NewHome-0.28.2-beta.apk",
+          "size": 5208776,
+          "digest": "sha256:4f4497a67d9e4d9076830c3e03a698062c85193ab32c094d1884bad5005de84f",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v0.28.2-beta/NewHome-0.28.2-beta.apk"
+        },
+        {
+          "name": "NewHome-0.28.2-beta.apk.sha256",
+          "size": 91,
+          "digest": "sha256:271b170e52638c1f74b9d1cb827c3368974c35ddcfcd8a856247d7dcb0da85e8",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v0.28.2-beta/NewHome-0.28.2-beta.apk.sha256"
+        }
+      ]
+    },
+    {
       "tag_name": "v0.27.1-beta",
       "draft": false,
       "prerelease": true,
