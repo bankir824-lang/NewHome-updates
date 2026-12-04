@@ -2,6 +2,25 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "v0.26.0-beta",
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "NewHome-0.26.0-beta.apk",
+          "size": 5158701,
+          "digest": "sha256:109b022bf5b0e081fde73c9a888f871f681381b6d884bbeb384549f57568544c",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v0.26.0-beta/NewHome-0.26.0-beta.apk"
+        },
+        {
+          "name": "NewHome-0.26.0-beta.apk.sha256",
+          "size": 90,
+          "digest": "sha256:c1cca3b83998801a4b826536c355b726467df80e20fcca11d201ca47213ec49f",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v0.26.0-beta/NewHome-0.26.0-beta.apk.sha256"
+        }
+      ]
+    },
+    {
       "tag_name": "v0.24.1-beta",
       "draft": false,
       "prerelease": true,
