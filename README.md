@@ -115,4 +115,4 @@
 
 [Создать обращение](https://github.com/bankir824-lang/NewHome-updates/issues/new) · [Открытые обращения](https://github.com/bankir824-lang/NewHome-updates/issues)
 
-В этом репозитории публикуются APK, контрольные суммы и документация NewHome. Поведение адаптивного пейзажа изучалось по открытому проекту [CuteLauncher](https://github.com/KirillShchetinnikov/CuteLauncher-Releases); изображения в этой галерее относятся к NewHome.
+В этом репозитории публикуются APK, контрольные суммы и документация NewHome.
