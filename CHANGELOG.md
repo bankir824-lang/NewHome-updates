@@ -2,6 +2,36 @@
 
 Все заметные изменения NewHome документируются в этом файле. Исправления и отладка повышают последнюю цифру (`0.9.1-beta` → `0.9.2-beta`), новые функции и существенные изменения — среднюю (`0.9.x-beta` → `0.10.0-beta` → `0.11.0-beta`). Предварительные версии получают суффикс `-beta`; стабильные выпуски публикуются без него. Первый стабильный выпуск — `1.0.0`. Android `versionCode` увеличивается при каждой сборке новой версии.
 
+## [1.0.6] — 2026-12-06
+
+- Keep previously shown posters visible when returning to a row. A cached preview stays in place until the full image is ready.
+- Reuse recommendation cards and update compatible rows in place to keep focus and scroll positions.
+- Prioritize visible posters and separate disk and local artwork reads from network requests.
+- Show cached recommendations sooner at startup and use a placeholder when the provider supplies no poster.
+
+Validated on DIGMA across 17 recommendation rows. All 73 previously loaded posters that returned to the visible area were present at the sample. 437 tests passed and Android Lint reported no errors. Android 9+, versionCode 158.
+
+## [1.0.2] — 2026-12-06
+
+- Fix delayed startup recommendations: reuse normalized cached poster URLs and publish initial rows before preparing descriptions for distant rows.
+- Cull distant rows and cards from drawing commands with a margin for focus glow, retaining focus, artwork bindings and scroll positions.
+- Defer existing-row rebuilds and automatic aspect-ratio updates during navigation while allowing initial rows to appear.
+- Publish cached posters in small visible-first batches and avoid measuring the entire home screen when fixed-size poster contents change.
+
+Validated on DIGMA during poster refilling with the disk cache retained. Frame times improved, although occasional long frames remain. Detailed measurements are retained in the local validation report. 436 tests passed. Android versionCode: 154.
+
+## [1.0.1] — 2026-12-06
+
+- Постеры Лампы восстанавливаются через сервер, указанный в её метаданных: устаревшие адреса не задерживают первый запрос. Правило применяется и к сохранённому списку рекомендаций.
+- Вместо отсутствующего изображения показывается «Нет постера». Относительная заглушка `img_broken.svg` не попадает в очередь загрузки и повторов.
+- Убрана задержка прогрева в 400 мс. Сначала загружается видимая часть выбранного ряда, затем его дальние карточки; для выбранного ряда доступны два рабочих потока.
+- Во время удержания ↑/↓ подготовка дальних рядов приостанавливается. Ряд назначения получает приоритет до завершения прокрутки.
+- Удержание ↑/↓ использует непрерывную смену цели прокрутки вместо повторного разгона на каждом ряду. Заголовки рекомендаций переиспользуют подготовленные значки приложений.
+
+Проверено на DIGMA. В прогоне с сохранённым дисковым кешем полностью заполнились: «Закладки» — 23 изображения и 2 заглушки за 3,17 с; «Просмотрено» — 25 изображений за 2,01 с; «Продолжение следует» — 24 изображения и 1 заглушка за 1,67 с. Видимая часть заполнилась за 0,53–1,55 с. Это результаты конкретного прогона, не гарантия скорости сети.
+
+При удержании ↑/↓ в трёх полных проходах медиана P95 кадра: вниз 85,3 → 77,6 мс; вверх 83,8 → 80,2 мс. Пропуски бюджета кадров остаются. 430 тестов прошли; Android Lint: 0 ошибок, 36 предупреждений. Номер сборки — 153.
+
 ## [1.0.0] — 2026-12-06
 
 Первый стабильный выпуск NewHome. Объединяет возможности и исправления предыдущих beta-версий, а также оптимизации после проверки на DIGMA.
