@@ -2,6 +2,17 @@
 
 Все заметные изменения NewHome документируются в этом файле. Исправления и отладка повышают последнюю цифру (`0.9.1-beta` → `0.9.2-beta`), новые функции и существенные изменения — среднюю (`0.9.x-beta` → `0.10.0-beta` → `0.11.0-beta`). Предварительные версии получают суффикс `-beta`; стабильные выпуски публикуются без него. Первый стабильный выпуск — `1.0.0`. Android `versionCode` увеличивается при каждой сборке новой версии.
 
+## [1.0.7] — 2026-12-06
+
+- Fix horizontal artwork being replaced with vertical posters in Lampa recommendations.
+- Preserve provider artwork in automatic aspect ratio mode.
+- Preserve original image filenames and sizes when restoring image URLs.
+- Improve artwork metadata validation.
+- Add regression tests for horizontal and vertical artwork.
+- Preserve the existing recommendation caching mechanism.
+
+Android versionCode: 159.
+
 ## [1.0.6] — 2026-12-06
 
 - Keep previously shown posters visible when returning to a row. A cached preview stays in place until the full image is ready.
