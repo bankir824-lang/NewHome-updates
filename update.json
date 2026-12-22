@@ -2,23 +2,23 @@
   "schema": 1,
   "releases": [
     {
-      "tag_name": "v1.17.0-beta",
-      "name": "NewHome 1.17.0-beta",
-      "body": "Тестовая версия (281). Распознавание кнопки настроек вынесено в единую таблицу правил `KeyActionResolver`: стандартный `KEYCODE_SETTINGS`, TCL 55Q6C (`BT_RC813A_C9`, `KEYCODE_NOTIFICATION` (83) или `KEYCODE_UNKNOWN`/`scanCode 240`), историческая пара TCL `4077/233` и Hisense AI PONT (`KEYCODE_NOTIFICATION`/240). Кнопка меню TCL `4514` и неизвестные клавиши в таблицу не входят и не перехватываются. `SettingsGearKey`, `MainActivity.dispatchKeyEvent` и `NewHomeService.onKeyEvent` используют один распознаватель; старые жёсткие проверки удалены. Для TCL S5400 Android 11 скрипт HOME не требует роли HOME и назначения до отключения, если `cmd role` не поддерживается, пропускает добавление и восстановление роли, принимает только числовой вывод `am get-current-user`; сохраняется рабочий порядок `query-activities` → отключение SetupWraith/лаунчера → `resolve-activity` → откат при ошибке. Логика Android 14 и переработанный `NotificationRuleSet` не изменялись.",
+      "tag_name": "v1.17.0",
+      "name": "NewHome 1.17.0",
+      "body": "Стабильный выпуск (282) на базе 1.17.0-beta (281), прошедшей аппаратную приёмку. Функциональный код принятой сборки сохранён.\n\n- Распознавание кнопки настроек вынесено в единую таблицу правил `KeyActionResolver` для поддерживаемых пультов разных производителей. Кнопки меню и неизвестные клавиши не перехватываются.\n- `SettingsGearKey`, `MainActivity.dispatchKeyEvent` и `NewHomeService.onKeyEvent` используют один распознаватель; старые жёсткие проверки удалены.\n- Отключение штатного лаунчера на Android 11 не требует обязательной роли HOME и назначения NewHome до отключения при отсутствии `cmd role`; после отключения проверяется `resolve-activity` на NewHome с откатом при ошибке.\n- Переработанная фильтрация уведомлений `NotificationRuleSet` сохранена без изменений.",
       "draft": false,
-      "prerelease": true,
+      "prerelease": false,
       "assets": [
         {
-          "name": "NewHome-1.17.0-beta.apk",
-          "size": 6037694,
-          "digest": "sha256:3722676e5f41fd8d796d329989c261ed7d0492c6115b1e437b7fe31ef4628387",
-          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v1.17.0-beta/NewHome-1.17.0-beta.apk"
+          "name": "NewHome-1.17.0.apk",
+          "size": 6037654,
+          "digest": "sha256:f0086eafda30c50f903b96437d53e9acdf9f31d185930c54198b560fd4059132",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v1.17.0/NewHome-1.17.0.apk"
         },
         {
-          "name": "NewHome-1.17.0-beta.apk.sha256",
-          "size": 90,
-          "digest": "sha256:82fd8b752cb07d68f301667f8d2aaf7198094d650fe26386f1c992fd2d9d1ef8",
-          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v1.17.0-beta/NewHome-1.17.0-beta.apk.sha256"
+          "name": "NewHome-1.17.0.apk.sha256",
+          "size": 85,
+          "digest": "sha256:04f9e6aed97c4e814e38fdbd85dbf0dcba0cbce4cabbd1a33bfb95c922001c4e",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v1.17.0/NewHome-1.17.0.apk.sha256"
         }
       ]
     },
