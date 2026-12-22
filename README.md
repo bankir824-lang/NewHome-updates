@@ -22,7 +22,7 @@
 
 ## Главный экран на телевизоре
 
-[![NewHome на Android TV](docs/images/release-0.28.5/home-tcl.png)](docs/images/release-0.28.5/home-tcl.png)
+[![NewHome на Android TV](docs/images/release-0.28.5/home-android-tv.png)](docs/images/release-0.28.5/home-android-tv.png)
 
 Снимок с телевизора на Android TV: приложения, рекомендации и адаптивный пейзаж с ночной погодой. Состав приложений, содержимое рядов и условия погоды зависят от вашего устройства и города.
 
