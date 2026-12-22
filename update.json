@@ -2,6 +2,27 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "v1.17.0-beta",
+      "name": "NewHome 1.17.0-beta",
+      "body": "Тестовая версия (281). Распознавание кнопки настроек вынесено в единую таблицу правил `KeyActionResolver`: стандартный `KEYCODE_SETTINGS`, TCL 55Q6C (`BT_RC813A_C9`, `KEYCODE_NOTIFICATION` (83) или `KEYCODE_UNKNOWN`/`scanCode 240`), историческая пара TCL `4077/233` и Hisense AI PONT (`KEYCODE_NOTIFICATION`/240). Кнопка меню TCL `4514` и неизвестные клавиши в таблицу не входят и не перехватываются. `SettingsGearKey`, `MainActivity.dispatchKeyEvent` и `NewHomeService.onKeyEvent` используют один распознаватель; старые жёсткие проверки удалены. Для TCL S5400 Android 11 скрипт HOME не требует роли HOME и назначения до отключения, если `cmd role` не поддерживается, пропускает добавление и восстановление роли, принимает только числовой вывод `am get-current-user`; сохраняется рабочий порядок `query-activities` → отключение SetupWraith/лаунчера → `resolve-activity` → откат при ошибке. Логика Android 14 и переработанный `NotificationRuleSet` не изменялись.",
+      "draft": false,
+      "prerelease": true,
+      "assets": [
+        {
+          "name": "NewHome-1.17.0-beta.apk",
+          "size": 6037694,
+          "digest": "sha256:3722676e5f41fd8d796d329989c261ed7d0492c6115b1e437b7fe31ef4628387",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v1.17.0-beta/NewHome-1.17.0-beta.apk"
+        },
+        {
+          "name": "NewHome-1.17.0-beta.apk.sha256",
+          "size": 90,
+          "digest": "sha256:82fd8b752cb07d68f301667f8d2aaf7198094d650fe26386f1c992fd2d9d1ef8",
+          "browser_download_url": "https://github.com/bankir824-lang/NewHome-updates/releases/download/v1.17.0-beta/NewHome-1.17.0-beta.apk.sha256"
+        }
+      ]
+    },
+    {
       "tag_name": "v1.16.2",
       "name": "NewHome 1.16.2",
       "body": "Стабильный выпуск для Android 9 и новее. Пакет `ru.newhome.launcher`, код сборки 280. Предварительная сборка 1.16.2-beta (279) прошла аппаратную приёмку на Digma AI PONT. Стабильная сборка использует тот же функциональный код.\n\n- NewHome проверяет доступность интернета через активную сеть, в том числе при подключённом VPN. После подтверждения сбоя появляется уведомление. Оно открывает проверку сети и исчезает при восстановлении связи.\n- Общий тайм-аут ограничивает ожидание DNS и HTTPS. Мониторинг может проверить восстановившуюся связь, пока один прежний системный запрос ещё завис. Ручная проверка доступна во время ожидания подтверждения сбоя.\n- Уведомления можно показывать и скрывать по приложениям. Индивидуальный выбор имеет приоритет над автоматической фильтрацией. Панель и счётчик используют один список видимых уведомлений.",
